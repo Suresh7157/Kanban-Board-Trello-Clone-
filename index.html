@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kanban Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header class="top">
+      <h1 class="title">Kanban Dashboard</h1>
+      <p class="subtitle">Organize your tasks visually</p>
+    </header>
+
+    <!-- Add Task -->
+    <section class="add-task">
+      <input id="taskInput" type="text" placeholder="Enter new task..." />
+      <button id="addTaskBtn">Add Task</button>
+    </section>
+
+    <!-- Board -->
+    <section class="board">
+
+      <div class="column" data-status="todo">
+        <h2>To Do</h2>
+        <div class="task-list" id="todo"></div>
+      </div>
+
+      <div class="column" data-status="progress">
+        <h2>In Progress</h2>
+        <div class="task-list" id="progress"></div>
+      </div>
+
+      <div class="column" data-status="done">
+        <h2>Done</h2>
+        <div class="task-list" id="done"></div>
+      </div>
+
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+
+:root {
+  --bg1:hwb(185 8% 0.2%);
+  --bg2: hwb(193 8% 68%);
+
+  --text: #0f172a;
+  --muted: rgba(15, 42, 39, 0.65);
+
+  --card: rgba(255, 255, 255, 0.92);
+  --border: rgba(15, 23, 42, 0.12);
+
+  --shadow: 0 18px 55px rgba(15, 23, 42, 0.10);
+
+  --primary: #0f172a;
+  --primary2: #334155;
+
+  --todo: #2563eb;
+  --progress: #f59e0b;
+  --done: #16a34a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+  display: flex;
+  justify-content: center;
+  padding: 34px 16px;
+  color: var(--text);
+  overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
+ 
+}
+
+/* Soft texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.18;
+  pointer-events: none;
+  
+}
+
+.container {
+  width: 1120px;
+  max-width: 100%;
+  animation: pageIn 0.55s ease;
+}
+
+@keyframes pageIn {
+  0% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0px); opacity: 1; }
+}
+
+/* Header */
+.top {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+/* Add Task */
+.add-task {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  animation: fadeUp 0.45s ease;
+}
+
+@keyframes fadeUp {
+  0% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0px); opacity: 1; }
+}
+
+.add-task input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.add-task input::placeholder {
+  color: rgba(15, 23, 42, 0.45);
+  font-weight: 600;
+}
+
+.add-task button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: white;
+  transition: 0.22s ease;
+}
+
+.add-task button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 16px 40px rgba(15, 23, 42, 0.14);
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Column */
+.column {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  animation: colIn 0.45s ease;
+}
+
+@keyframes colIn {
+  0% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0px); opacity: 1; }
+}
+
+.column h2 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+
+/* Color accents */
+.column[data-status="todo"] h2 {
+  color: var(--todo);
+}
+.column[data-status="progress"] h2 {
+  color: var(--progress);
+}
+.column[data-status="done"] h2 {
+  color: var(--done);
+}
+
+.task-list {
+  min-height: 240px;
+  padding-bottom: 6px;
+}
+
+/* Task */
+.task {
+  background: white;
+  padding: 12px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  margin-bottom: 10px;
+  cursor: grab;
+  transition: 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  animation: taskIn 0.25s ease;
+}
+
+@keyframes taskIn {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0px); opacity: 1; }
+}
+
+.task:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 18px 50px rgba(15, 23, 42, 0.08);
+}
+
+.task p {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Task actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.actions button {
+  border: none;
+  background: rgba(15, 23, 42, 0.07);
+  padding: 7px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.actions button:hover {
+  transform: translateY(-1px);
+  background: rgba(15, 23, 42, 0.10);
+}
+
+.actions button.delete {
+  background: rgba(200, 30, 30, 0.12);
+  color: #b01212;
+}
+
+.actions button.delete:hover {
+  background: rgba(200, 30, 30, 0.16);
+}
+
+/* Drag states */
+.task.dragging {
+  opacity: 0.55;
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
